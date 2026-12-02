@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricardo Lepe | Backend & Full-Stack Engineer</title>
+  <meta name="description" content="Portafolio de ingeniería de software de Ricardo Lepe. Desarrollo de plataformas web en producción, APIs REST, procesamiento de datos y arquitectura en Google Cloud." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f1;
+      --surface: #fdfdfc;
+      --surface-hover: #edf0e7;
+      --border: #d8dece;
+      --border-hover: #b7c5a0;
+      --text: #29311c;
+      --text-muted: #657051;
+      --accent: #576d31;
+      --accent-hover: #475c24;
+      --accent-fg: #fafbf9;
+      --accent-soft: rgba(191, 211, 156, 0.28);
+      --accent-border: rgba(87, 109, 49, 0.25);
+      --green: #2f6a47;
+      --green-soft: rgba(47, 106, 71, 0.11);
+      --green-border: rgba(47, 106, 71, 0.24);
+      --amber: #8f5828;
+      --amber-soft: rgba(143, 88, 40, 0.11);
+      --amber-border: rgba(143, 88, 40, 0.25);
+      --pill-bg: rgba(191, 211, 156, 0.18);
+      --tag-bg: #eff2eb;
+      --tag-text: #444f30;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-summary {
+      max-width: 720px;
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-summary strong,
+    .section-subtitle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .stack-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Production Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 6px 20px rgba(41, 49, 28, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-live {
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-private {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+    }
+
+    .card-role {
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .card-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .card-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--tag-text);
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      border-radius: 6px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 49, 28, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 48px rgba(41, 49, 28, 0.16);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .modal-body h4 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin: 16px 0 8px;
+    }
+
+    .modal-body ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .modal-body li {
+      margin-bottom: 8px;
+    }
+
+    .modal-body strong {
+      color: var(--text);
+    }
+
+    .modal-body code {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 48px 0 40px;
+      }
+      .modal {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge-role">
+        <span class="dot"></span>
+        Disponible para roles Backend / Full-Stack
+      </div>
+      <h1>Ricardo Lepe</h1>
+      <p class="hero-summary">
+        Ingeniero de Software enfocado en desarrollo Backend y sistemas web en producción. Especializado en diseñar aplicaciones mantenibles con <strong>Python (Django / FastAPI)</strong>, procesamiento eficiente de datos, integraciones de negocio y despliegues en <strong>Google Cloud</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/elPintozo" target="_blank" rel="noopener" class="btn btn-primary">
+          GitHub (@elPintozo)
+        </a>
+        <a href="https://www.linkedin.com/in/ricardorlepe/" target="_blank" rel="noopener" class="btn">
+          LinkedIn
+        </a>
+        <a href="mailto:ricardo.sr.lepe@gmail.com" class="btn">
+          ricardo.sr.lepe@gmail.com
+        </a>
+      </div>
+
+      <div class="stack-bar">
+        <span class="tech-pill">Python 3.12</span>
+        <span class="tech-pill">Django / DRF</span>
+        <span class="tech-pill">FastAPI</span>
+        <span class="tech-pill">PostgreSQL / Neon</span>
+        <span class="tech-pill">Polars / Pandas</span>
+        <span class="tech-pill">Docker</span>
+        <span class="tech-pill">Google Cloud Run & GCE</span>
+        <span class="tech-pill">Pytest / CI-CD</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SISTEMAS EN PRODUCCIÓN -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Sistemas en Producción & Casos de Estudio</h2>
+          <p class="section-subtitle">
+            Plataformas diseñadas, desarrolladas y desplegadas de extremo a extremo. Haz clic en <strong>Arquitectura técnica</strong> para revisar decisiones de diseño e infraestructura.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Proyecto 1: Mi Hora Es -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Mi Hora Es</h3>
+                <span class="status-badge status-live">En producción</span>
+              </div>
+              <div class="card-role">SaaS de Agendamiento Online · Full-Stack</div>
+              <p class="card-desc">
+                Resuelve la fricción de las plataformas tradicionales saturadas de funciones innecesarias: enfocado exclusivamente en agendar y gestionar horarios en pocos clics para profesionales independientes, ofreciendo respuestas y administración rápida.
+              </p>
+              <div class="card-tags">
+                <span>Django 4.2</span>
+                <span>DRF</span>
+                <span>PostgreSQL</span>
+                <span>Google Compute Engine</span>
+                <span>Nginx / Gunicorn</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="https://mihoraes.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                Visitar sitio ↗
+              </a>
+              <button class="btn btn-sm" onclick="openModal('mihoraes')">
+                Arquitectura técnica
+              </button>
+            </div>
+          </article>
+
+          <!-- Proyecto 2: Mitims -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Mitims</h3>
+                <span class="status-badge status-live">En producción</span>
+              </div>
+              <div class="card-role">Gestión de Asistencia & Cupos Deportivos</div>
+              <p class="card-desc">
+                Centraliza el registro de asistencia y ofrece visibilidad inmediata de métricas clave: mide la frecuencia real por bloques horarios y alumnos para facilitar la toma de decisiones sobre dónde reforzar cupos o turnos.
+              </p>
+              <div class="card-tags">
+                <span>Django 5.2</span>
+                <span>PostgreSQL (Neon)</span>
+                <span>Cloud Run</span>
+                <span>Docker</span>
+                <span>GitHub Actions</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="https://mitims.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                Visitar sitio ↗
+              </a>
+              <button class="btn btn-sm" onclick="openModal('mitims')">
+                Arquitectura técnica
+              </button>
+            </div>
+          </article>
+
+          <!-- Proyecto 3: Huella Construcción -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Huella Construcción</h3>
+                <span class="status-badge status-private">Acceso privado</span>
+              </div>
+              <div class="card-role">Motor de Cálculo de Huella de Carbono (ACV)</div>
+              <p class="card-desc">
+                Agiliza el análisis ambiental mediante carga masiva de materiales. Su ejecución local con Docker y bases portables en JSON brinda autonomía operativa a los equipos para compartir escenarios, debatir resultados y descentralizar la gestión.
+              </p>
+              <div class="card-tags">
+                <span>Python 3.12</span>
+                <span>Django 5.2</span>
+                <span>Polars</span>
+                <span>Docker Compose</span>
+                <span>+220 Pytest</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-sm" onclick="openModal('carbono')">
+                Arquitectura técnica
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; width:100%; gap:12px;">
+      <span>© 2026 Ricardo Lepe — Santiago, Chile</span>
+      <div style="display:flex; gap:18px;">
+        <a href="https://github.com/elPintozo" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ricardorlepe/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:ricardo.sr.lepe@gmail.com">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETALLE TÉCNICO -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modalTitle">Título del proyecto</h3>
+          <p class="card-role" id="modalSubtitle" style="margin-bottom:0; margin-top:4px;"></p>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const projectDetails = {
+      mihoraes: {
+        title: "Mi Hora Es — Arquitectura Técnica",
+        subtitle: "Plataforma SaaS de Agendamiento Online en Producción (mihoraes.com)",
+        html: `
+          <ul>
+            <li><strong>Arquitectura y Backend:</strong> Desarrollado en <strong>Python / Django 4.2</strong> y <strong>PostgreSQL</strong> con arquitectura modular de 5 apps de dominio (<code>profesional</code>, <code>cita</code>, <code>cliente</code>, <code>core</code>, <code>home</code>), modelo de usuario personalizado y endpoints JSON con <strong>Django REST Framework</strong>.</li>
+            <li><strong>Motor de Agenda y Concurrencia:</strong> Generación automática de bloques horarios según disponibilidad, descansos y vacaciones; soporte multi-sucursal y reserva pública transaccional (<code>transaction.atomic</code>) con tokens seguros (UUIDv4) para confirmar o cancelar sin fricción.</li>
+            <li><strong>Flujos SaaS y Suscripciones:</strong> Gestión de comprobantes, validación de pagos y control de vigencia para planes mensuales a anuales.</li>
+            <li><strong>Automatización y Reportes:</strong> Tareas programadas protegidas por token para recordatorios, expiración automática de reservas no confirmadas, procesamiento Excel (<code>pandas</code>/<code>openpyxl</code>) y exportación PDF (<code>WeasyPrint</code>).</li>
+            <li><strong>Infraestructura:</strong> Desplegado en <strong>Google Compute Engine</strong> (Nginx + Gunicorn detrás de Cloudflare con HTTPS/HSTS) y backups diarios automatizados en <strong>Google Cloud Storage</strong>.</li>
+          </ul>
+        `
+      },
+      mitims: {
+        title: "Mitims — Arquitectura Técnica",
+        subtitle: "Sistema de Control de Asistencia y Cupos para Recintos Deportivos (mitims.com)",
+        html: `
+          <ul>
+            <li><strong>Arquitectura Modular SSR:</strong> Monolito estructurado en <strong>Django 5.2</strong> organizado por dominio (<code>club</code>, <code>personas</code>, <code>boletas</code>) con capas de servicio dedicadas (<code>service_reserva</code>, <code>service_reportes</code>, <code>service_boletas</code>).</li>
+            <li><strong>Trazabilidad e Integridad de Datos:</strong> Modelo multi-club (M2M con estados de membresía) que desacopla el estado de reserva (<code>CONFIRMADA / CANCELADA</code>) del registro real de asistencia (<code>RESERVADA / ASISTIO / NO_ASISTIO</code>), evitando borrados físicos y preservando analítica histórica.</li>
+            <li><strong>Seguridad y Control de Acceso:</strong> Autenticación custom con normalización de RUT (<code>RutAuthBackend</code>), RBAC por roles (Administrador, Profesor, Alumno) mediante mixins, uso de UUIDs en URLs y alertas automáticas de errores 500.</li>
+            <li><strong>Analítica y Reportes:</strong> Pase de lista por bloque horario, estadísticas mensuales de ocupación y exportación filtrable a Excel (<code>openpyxl</code>) y PDF (<code>ReportLab</code>).</li>
+            <li><strong>Cloud & CI/CD:</strong> Contenedor Docker multi-stage con usuario no-root en <strong>Google Cloud Run</strong>, PostgreSQL serverless en <strong>Neon</strong>, Secret Manager y pipeline CI en GitHub Actions con <code>pytest</code> y <code>pre-commit</code>.</li>
+          </ul>
+        `
+      },
+      carbono: {
+        title: "Huella Construcción — Arquitectura Técnica",
+        subtitle: "Motor de Cálculo de Huella de Carbono bajo Análisis de Ciclo de Vida (ACV / LCA)",
+        html: `
+          <ul>
+            <li><strong>Arquitectura y Seguridad:</strong> Aplicación modular en <strong>Python 3.12 / Django 5.2</strong> estructurada en capas de dominio y flujo de negocio, con RBAC, aislamiento de datos por usuario, rutas protegidas por UUID e internacionalización bilingüe (ES/EN).</li>
+            <li><strong>Motor de Cálculo y Datos Portables:</strong> Cargas masivas y validación desde Excel y bases portables en <strong>JSON</strong> (formatos RICS y estándar <strong>OpenBDF</strong>) procesadas con <strong>Polars</strong>, FastExcel y OpenPyXL, incluyendo <em>matching difuso de materiales</em> y conversión automática de unidades.</li>
+            <li><strong>Visualización de Resultados:</strong> Dashboards individuales y multi-proyecto con tablas pivote e intensidad de carbono proyectada según vida útil (Chart.js y Grid.js).</li>
+            <li><strong>Calidad y Autonomía Local:</strong> Suite de <strong>+220 pruebas automatizadas</strong> (<code>pytest</code>, <code>pytest-django</code>, <code>factory_boy</code>) incluyendo tests <em>end-to-end</em> y verificación automática de permisos en rutas. Despliegue portátil mediante <strong>Docker Compose</strong>, Gunicorn, Nginx y PostgreSQL/SQLite.</li>
+          </ul>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalSubtitle').textContent = data.subtitle;
+      document.getElementById('modalContent').innerHTML = data.html;
+      document.getElementById('modalBackdrop').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
